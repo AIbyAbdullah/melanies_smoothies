@@ -1,3 +1,12 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+from snowflake.snowpark.functions import col
+import requests
+
+cnx = st.connection("snowflake")
+
+
 if ingredients_list:
     ingredients_string = ''
 
