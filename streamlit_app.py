@@ -33,24 +33,25 @@ if ingredients_list:
 # order table has varchar he accept string not list ,is part of if
     ingredients_string = ''
     for fruit_chosen in ingredients_list:
-      ingredients_string += fruit_chosen +' '
+        ingredients_string += fruit_chosen +' '
     # print names on screen
-    st.write(ingredients_string)
+    # request data from watemelon
+        smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
+    # make watermelon data in json format
+    # st.text(smoothiefroot_response.json())
+        sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
+        
+        st.write(ingredients_string)
     # create sql insertito query
-    my_insert_stmt = """ insert into smoothies.public.orders(ingredients, name_on_order)
-            values ('""" + ingredients_string + """','""" + name_on_order + """')"""
-    # print on screen
-    # st.write(my_insert_stmt)
-    time_to_insert=st.button("Submit order")
+        my_insert_stmt = """ insert into smoothies.public.orders(ingredients, name_on_order)
+                values ('""" + ingredients_string + """','""" + name_on_order + """')"""
+     # print on screen
+     # st.write(my_insert_stmt)
+        time_to_insert=st.button("Submit order")
     
     # now transfer data to table
     if time_to_insert:
         session.sql(my_insert_stmt).collect()
         st.success('Your Smoothie is ordered, ' + name_on_order + '!', icon="🥤")
 
-# request data from watemelon
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
-# make watermelon data in json format
-# st.text(smoothiefroot_response.json())
-sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
-        
+
