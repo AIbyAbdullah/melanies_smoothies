@@ -46,9 +46,9 @@ if ingredients_list:
     # create sql insertito query
         my_insert_stmt = """ insert into smoothies.public.orders(ingredients, name_on_order)
                 values ('""" + ingredients_string + """','""" + name_on_order + """')"""
-     # print on screen
-     # st.write(my_insert_stmt)
-        time_to_insert=st.button("Submit order")
+ # print on screen
+# st.write(my_insert_stmt)
+time_to_insert=st.button("Submit order")
     
     # now transfer data to table
     if time_to_insert:
